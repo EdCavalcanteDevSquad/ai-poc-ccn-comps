@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Underwriting Summary | 920 Cat Hollow Court</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #f4efe8;
+      --bg-2: #f8f6f2;
+      --ink: #1f2a2f;
+      --muted: #5a6770;
+      --card: #ffffff;
+      --line: #d8e0e3;
+      --primary: #0f5c5b;
+      --primary-soft: #d9ecec;
+      --low: #7f572a;
+      --mid: #1e6a5c;
+      --high: #1f4f8a;
+      --shadow: 0 10px 30px rgba(17, 38, 51, 0.09);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0% 0%, #fff8ee 0%, transparent 45%),
+        radial-gradient(circle at 90% 10%, #e4f0f0 0%, transparent 40%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1120px, 92vw);
+      margin: 0 auto;
+      padding: 36px 0 56px;
+    }
+
+    .topbar {
+      margin-bottom: 10px;
+    }
+
+    .home-link {
+      display: inline-block;
+      text-decoration: none;
+      color: #174446;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(155deg, rgba(15, 92, 91, 0.96), rgba(20, 41, 61, 0.92));
+      color: #f2f7f7;
+      border-radius: calc(var(--radius) + 4px);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      animation: rise 0.5s ease;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
+      right: -70px;
+      top: -70px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #bee2e2;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+      line-height: 1.15;
+      max-width: 16ch;
+    }
+
+    .hero-sub {
+      margin: 14px 0 20px;
+      color: #d6e6e6;
+      max-width: 62ch;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.87rem;
+      white-space: nowrap;
+    }
+
+    .section {
+      margin-top: 26px;
+      animation: rise 0.55s ease;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .section-note {
+      margin: 0 0 14px;
+      color: var(--muted);
+      max-width: 78ch;
+      font-size: 0.95rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tier {
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid #e5ecee;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tier::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 4px;
+    }
+
+    .tier-low::before { background: var(--low); }
+    .tier-mid::before { background: var(--mid); }
+    .tier-high::before { background: var(--high); }
+
+    .tier-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .tier-value {
+      margin: 8px 0 2px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .tier-target {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .tier p {
+      margin: 0;
+      color: #3f4c54;
+      font-size: 0.92rem;
+      line-height: 1.48;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .rules {
+      background: linear-gradient(160deg, #f8fbfb, #f6faf6);
+      border: 1px solid #e4ecee;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .rules h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .rules ul {
+      margin: 0;
+      padding-left: 16px;
+      color: #425058;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .comps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .comp {
+      border: 1px solid #e5ecee;
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .comp h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .meta {
+      margin-top: 8px;
+      color: #3f4c54;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .why {
+      margin-top: 10px;
+      color: #223039;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #264c5c;
+      background: #e4f0f7;
+      border: 1px solid #d1e3ee;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .exclusions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .reject {
+      background: #fff;
+      border: 1px solid #e9e1dd;
+      border-left: 4px solid #b26d35;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .reject h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .reject p {
+      margin: 0;
+      color: #46535b;
+      font-size: 0.9rem;
+      line-height: 1.46;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #f5ffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      text-decoration: none;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+      box-shadow: 0 6px 16px rgba(8, 53, 55, 0.26);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(8, 53, 55, 0.3);
+    }
+
+    .small-note {
+      margin: 0;
+      color: #58656e;
+      font-size: 0.85rem;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 940px) {
+      .matrix,
+      .comps,
+      .exclusions,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a class="home-link" href="index.html">&larr; Back to Home</a>
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">Comprehensive Underwriting Summary</p>
+      <h1>920 Cat Hollow Court, Keller TX</h1>
+      <p class="hero-sub">
+        A clean, decision-ready view of the ARV thesis, selected comparables, and strict exclusion logic used to prevent skewed valuation.
+      </p>
+      <div class="chip-row" aria-label="Subject highlights">
+        <span class="chip">3,177 sq ft</span>
+        <span class="chip">4 Bed / 3 Bath</span>
+        <span class="chip">Built 1989</span>
+        <span class="chip">0.27 Acres</span>
+        <span class="chip">2 Levels + Pool</span>
+        <span class="chip">Last sold: $618,000 (09/08/2023)</span>
+      </div>
+    </header>
+
+    <section class="section panel">
+      <h2 class="section-title">Tiered ARV Matrix</h2>
+      <p class="section-note">Based on the 3,177 sq ft baseline and strictly vetted comparable sales.</p>
+      <div class="matrix">
+        <article class="tier tier-low">
+          <p class="tier-label">Low ARV</p>
+          <p class="tier-value">$651,285</p>
+          <p class="tier-target">Target: $205 / sq ft</p>
+          <p>A safe floor based on the closest size-match comp, adjusted downward for faster absorption with standard finishes.</p>
+        </article>
+
+        <article class="tier tier-mid">
+          <p class="tier-label">Mid ARV</p>
+          <p class="tier-value">$714,825</p>
+          <p class="tier-target">Target: $225 / sq ft</p>
+          <p>The most likely outcome for a standard flip, balancing size-matched and higher-utility pool comps while accounting for 1989 vintage.</p>
+        </article>
+
+        <article class="tier tier-high">
+          <p class="tier-label">High ARV</p>
+          <p class="tier-value">$762,480</p>
+          <p class="tier-target">Target: $240 / sq ft</p>
+          <p>Requires a full premium remodel that approaches the top pricing ceiling established by neighborhood high-end sales.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="panel">
+        <h2 class="section-title">Selected Comparables (Included)</h2>
+        <p class="section-note">Applied guardrails: sold within 12 months, +/- 20% GLA (2,541 to 3,812 sq ft), and built within +/- 10 years (1979 to 1999).</p>
+
+        <div class="comps">
+          <article class="comp">
+            <span class="tag">Size Match</span>
+            <h3>1318 Austin Thomas Dr</h3>
+            <p class="meta">Sold $661,940 on Sep 5, 2025 ($208.09/sq ft)<br>3,181 sq ft | Built 1995</p>
+            <p class="why">Nearly identical size to subject, making it the core baseline for local trading value at this footprint.</p>
+          </article>
+
+          <article class="comp">
+            <span class="tag">Age and Proximity Match</span>
+            <h3>1503 Sweetgum Cir</h3>
+            <p class="meta">Sold $843,125 on May 9, 2025 ($235.97/sq ft)<br>3,573 sq ft | Built 1988</p>
+            <p class="why">One-year build delta confirms that older homes in this pocket can still command top-tier pricing when utility is maximized.</p>
+          </article>
+
+          <article class="comp">
+            <span class="tag">High-End Anchor</span>
+            <h3>1624 Branchview Ct</h3>
+            <p class="meta">Sold $820,000 on Sep 15, 2025 ($228.22/sq ft)<br>3,593 sq ft | Built 1997</p>
+            <p class="why">A strong ceiling indicator for fully realized retail value in the immediate market area.</p>
+          </article>
+
+          <article class="comp">
+            <span class="tag">Subdivision Floor</span>
+            <h3>805 Evergreen Ct</h3>
+            <p class="meta">Sold $455,064 on Aug 12, 2025 ($168.79/sq ft)<br>2,696 sq ft | Built 1995</p>
+            <p class="why">In the same Highland Oaks Addition, this sale defines the lower band for unrenovated or distressed conditions.</p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2 class="section-title">Subject Property Overview</h2>
+        <div class="rules">
+          <h3>Core Property Facts</h3>
+          <ul>
+            <li>Address: 920 Cat Hollow Ct, Keller, TX 76248</li>
+            <li>3,177 sq ft | 4 bedrooms | 3 full bathrooms</li>
+            <li>Year built: 1989</li>
+            <li>Lot size: 0.27 acres (11,922 sq ft)</li>
+            <li>Single-family brick home, 2 levels, with pool</li>
+            <li>Last sale: $618,000 on Sep 8, 2023</li>
+          </ul>
+        </div>
+
+        <div class="rules" style="margin-top: 12px;">
+          <h3>Underwriting Guardrails Used</h3>
+          <ul>
+            <li>Sold in the last 12 months</li>
+            <li>Gross living area between 2,541 and 3,812 sq ft</li>
+            <li>Build year between 1979 and 1999</li>
+            <li>Outliers and distressed sales excluded</li>
+          </ul>
+        </div>
+
+        <div class="actions" style="margin-top: 16px;">
+          <a class="btn" href="https://www.google.com/maps/dir/920+Cat+Hollow+Ct,+Keller,+TX+76248/1318+Austin+Thomas+Dr,+Keller,+TX+76248/1503+Sweetgum+Cir,+Keller,+TX+76248/1624+Branchview+Ct,+Keller,+TX+76248/805+Evergreen+Ct,+Keller,+TX+76248" target="_blank" rel="noopener noreferrer">Open Comps Map</a>
+          <p class="small-note">Map shows subject + all selected comps in one route.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section panel">
+      <h2 class="section-title">Excluded Comparables (Underwriter Rejects)</h2>
+      <p class="section-note">Excluded to avoid skewing ARV with non-comparable size, age, or distressed/anomalous sales.</p>
+
+      <div class="exclusions">
+        <article class="reject">
+          <h3>409 Durrand Oak Dr - Too Small</h3>
+          <p>2,299 sq ft falls below the 20% GLA tolerance. This size class serves a different buyer profile and inflates price-per-square-foot against a 3,177 sq ft subject.</p>
+        </article>
+
+        <article class="reject">
+          <h3>2507 Deep Eddy Trl - Too Large</h3>
+          <p>4,107 sq ft exceeds the max threshold of 3,812 sq ft. Homes over 4,000 sq ft often show diminishing price-per-square-foot and can pull ARV down incorrectly.</p>
+        </article>
+
+        <article class="reject">
+          <h3>1021 Conchos Cir E - Too Old</h3>
+          <p>Built in 1975, outside the accepted 1979 to 1999 band. Depreciation profile, floor plan era, and capex risk are not aligned with a 1989 subject.</p>
+        </article>
+
+        <article class="reject">
+          <h3>413 Samaritan Dr - Too New</h3>
+          <p>Built in 2020 and carries a modern-build premium that a 1989 home generally cannot replicate through cosmetic updates alone.</p>
+        </article>
+
+        <article class="reject">
+          <h3>821 Tahoe Ln - Distressed / Anomaly</h3>
+          <p>Sold at $293,749 ($82.08/sq ft), far below neighborhood retail bands of $200+ per sq ft. Likely distressed, wholesale, or non-arm's-length transfer.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

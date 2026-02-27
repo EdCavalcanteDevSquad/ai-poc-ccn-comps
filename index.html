@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI comps selection Proof of Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-a: #f6efe6;
+      --bg-b: #edf3f4;
+      --ink: #1d2a30;
+      --btn: #0f5c5b;
+      --btn-hover: #0a4a49;
+      --card: #ffffff;
+      --line: #d8e0e3;
+      --shadow: 0 12px 30px rgba(18, 36, 43, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #fff9ef 0%, transparent 35%),
+        radial-gradient(circle at 90% 5%, #dcebed 0%, transparent 34%),
+        linear-gradient(160deg, var(--bg-a), var(--bg-b));
+    }
+
+    .wrap {
+      width: min(760px, 92vw);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 44px 30px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.7rem);
+      line-height: 1.15;
+    }
+
+    .buttons {
+      display: grid;
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    a {
+      display: block;
+      text-decoration: none;
+      color: #f4ffff;
+      background: var(--btn);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
+
+    a:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>AI comps selection Proof of Concept</h1>
+    <div class="buttons">
+      <a href="920-cat-hollow-court.html">920 Cat Hollow Court - Keller, TX</a>
+      <a href="4529-winona-ct.html">4529 Winona Ct - Denver, CO</a>
+      <a href="7211-savannah-glen-ln.html">7211 Savannah Glen Ln - Richmond, TX</a>
+    </div>
+  </main>
+</body>
+</html>

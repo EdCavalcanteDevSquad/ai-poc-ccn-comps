@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Underwriting Summary | 7211 Savannah Glen Ln</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #f2efe7;
+      --bg-2: #f5f8f7;
+      --ink: #1f2a2f;
+      --muted: #5b6770;
+      --card: #ffffff;
+      --line: #d7e0e2;
+      --primary: #0f5c5b;
+      --low: #82592d;
+      --mid: #1f6a5d;
+      --high: #224f82;
+      --reject: #b46f38;
+      --shadow: 0 10px 28px rgba(17, 38, 51, 0.1);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0% 0%, #fff8ed 0%, transparent 42%),
+        radial-gradient(circle at 92% 8%, #dfeded 0%, transparent 38%),
+        linear-gradient(165deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1120px, 92vw);
+      margin: 0 auto;
+      padding: 28px 0 54px;
+    }
+
+    .topbar {
+      margin-bottom: 10px;
+    }
+
+    .home-link {
+      display: inline-block;
+      text-decoration: none;
+      color: #174446;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(155deg, rgba(15, 92, 91, 0.95), rgba(23, 41, 61, 0.92));
+      color: #f1f7f7;
+      border-radius: calc(var(--radius) + 4px);
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      right: -75px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0));
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #c0e2e2;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.85rem, 3vw, 2.7rem);
+      line-height: 1.12;
+      max-width: 17ch;
+    }
+
+    .hero-sub {
+      margin: 12px 0 18px;
+      color: #d7e7e7;
+      max-width: 66ch;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .section-note {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 78ch;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tier {
+      border-radius: 14px;
+      border: 1px solid #e4ecee;
+      padding: 15px;
+      position: relative;
+      background: #fff;
+    }
+
+    .tier::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 4px;
+    }
+
+    .tier-low::before { background: var(--low); }
+    .tier-mid::before { background: var(--mid); }
+    .tier-high::before { background: var(--high); }
+
+    .tier-label {
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .tier-value {
+      margin: 8px 0 2px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .tier-target {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .tier p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #3f4c54;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+    }
+
+    .facts {
+      background: linear-gradient(160deg, #f7fbfb, #f4faf6);
+      border: 1px solid #e3ecee;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .facts h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .facts ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.9rem;
+      color: #415058;
+      line-height: 1.48;
+    }
+
+    .comps,
+    .rejects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid #e5ecee;
+      border-radius: 13px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 7px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 800;
+      border: 1px solid #cfe2ec;
+      background: #e6f1f8;
+      color: #284a58;
+    }
+
+    .meta,
+    .why {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #3f4c54;
+    }
+
+    .reject {
+      border-left: 4px solid var(--reject);
+      border-color: #ebdfd8;
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #f4ffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(8, 53, 55, 0.25);
+    }
+
+    .small-note {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #57646d;
+    }
+
+    @media (max-width: 940px) {
+      .matrix,
+      .grid,
+      .comps,
+      .rejects {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a class="home-link" href="index.html">&larr; Back to Home</a>
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">Comprehensive Underwriting Report</p>
+      <h1>7211 Savannah Glen Ln, Richmond TX</h1>
+      <p class="hero-sub">Subdivision-level ARV analysis with strict size and age guardrails, anchored by selected and rejected comp logic.</p>
+      <div class="chip-row">
+        <span class="chip">3,847 sq ft GLA</span>
+        <span class="chip">5 Bed / 3 Bath</span>
+        <span class="chip">Built 1998</span>
+        <span class="chip">Lot: 1.171 acres</span>
+        <span class="chip">3-Car Garage (600 sq ft)</span>
+        <span class="chip">No Pool</span>
+      </div>
+    </header>
+
+    <section class="section panel">
+      <h2 class="section-title">Tiered ARV Matrix</h2>
+      <p class="section-note">Calculated from target price-per-square-foot multipliers applied to 3,847 sq ft of gross living area.</p>
+      <div class="matrix">
+        <article class="tier tier-low">
+          <p class="tier-label">Low ARV</p>
+          <p class="tier-value">$634,755</p>
+          <p class="tier-target">Target: $165 / sq ft</p>
+          <p>Conservative outcome with mostly cosmetic updates to reach a clean, marketable condition without major modernization.</p>
+        </article>
+
+        <article class="tier tier-mid">
+          <p class="tier-label">Mid ARV</p>
+          <p class="tier-value">$730,930</p>
+          <p class="tier-target">Target: $190 / sq ft</p>
+          <p>Expected market value with strong renovation quality, including modern surfaces, updated baths, and cohesive finishes.</p>
+        </article>
+
+        <article class="tier tier-high">
+          <p class="tier-label">High ARV</p>
+          <p class="tier-value">$827,105</p>
+          <p class="tier-target">Target: $215 / sq ft</p>
+          <p>Top-of-market scenario requiring premium design execution, custom millwork, and luxury-level presentation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section grid">
+      <div class="panel">
+        <h2 class="section-title">Selected Comparables (Included)</h2>
+        <p class="section-note">Comps selected within roughly +/- 20% GLA and +/- 10 years of age, with direct subdivision relevance.</p>
+        <div class="comps">
+          <article class="card">
+            <span class="label">Primary Match</span>
+            <h3>6003 Sagamore Bay Ln</h3>
+            <p class="meta">Sold $850,000 on 03/25/2025 | $210.45/sq ft<br>4 Bed / 3 Bath | 4,039 sq ft | Built 1998</p>
+            <p class="why">Most reliable high-band comp due to identical build year and close size alignment; includes a pool premium.</p>
+          </article>
+
+          <article class="card">
+            <span class="label">Luxury Ceiling</span>
+            <h3>7114 N Bridlewood Ct</h3>
+            <p class="meta">Sold $1,008,125 on 09/23/2025 | $215.09/sq ft<br>5 Bed / 4 Bath | 4,687 sq ft | Built 2003</p>
+            <p class="why">Supports premium ceiling behavior for larger five-bedroom product within the same neighborhood environment.</p>
+          </article>
+
+          <article class="card">
+            <span class="label">Conservative Baseline</span>
+            <h3>5902 Evening Sun Ct</h3>
+            <p class="meta">Sold $573,564 on 06/25/2025 | $171.78/sq ft<br>4 Bed / 3 Bath | 3,339 sq ft | Built 1999</p>
+            <p class="why">Strong low-band anchor for non-pool utility and typical pricing when the property is not fully maximized.</p>
+          </article>
+
+          <article class="card">
+            <span class="label">2026 Demand Signal</span>
+            <h3>6919 Rustling Oaks Dr</h3>
+            <p class="meta">Sold $821,250 on 02/02/2026 | $266.90/sq ft<br>4 Bed / 3 Bath | 3,077 sq ft | Built 2005</p>
+            <p class="why">Included as an edge-of-band size comp to show recent premium buyer appetite for turnkey, highly updated inventory.</p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2 class="section-title">Subject Property Overview</h2>
+        <div class="facts">
+          <h3>Core Property Facts</h3>
+          <ul>
+            <li>Address: 7211 Savannah Glen Ln, Richmond, TX 77469</li>
+            <li>Subdivision: Bridlewood Estates Sec 1</li>
+            <li>Year built: 1998</li>
+            <li>Gross living area: 3,847 sq ft</li>
+            <li>Lot size: 1.171 acres (51,009 sq ft)</li>
+            <li>5 bedrooms / 3 full baths</li>
+            <li>2 levels, 3-car garage (600 sq ft), 2 fireplaces</li>
+            <li>No pool</li>
+            <li>2025 assessed value: $594,424</li>
+            <li>AVM estimated value: $643,086</li>
+          </ul>
+        </div>
+
+        <div class="facts" style="margin-top: 12px;">
+          <h3>Market and Risk Factors</h3>
+          <ul>
+            <li>Estimated market rent: $4,670/mo (range $4,282-$5,215)</li>
+            <li>Schools: Reading Junior High (A+), Williams Elementary (A-)</li>
+            <li>Area income profile: about $119,825 average household income</li>
+            <li>Owner-occupancy: 76.57%</li>
+            <li>Hurricane index: 397, requiring strong wind/hail underwriting</li>
+            <li>Property crime index: 113, suggesting active rehab security controls</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section panel">
+      <h2 class="section-title">Excluded Comparables (Underwriter Rejects)</h2>
+      <p class="section-note">Removed entries that would distort valuation through outlier pricing, size mismatch, or non-comparable utility.</p>
+
+      <div class="rejects">
+        <article class="card reject">
+          <h3>7327 Savannah Glen Ln - Outlier Sale</h3>
+          <p class="why">Recorded at $52,000 and treated as non-arm's-length or land-value transfer, not a usable retail sale indicator.</p>
+        </article>
+
+        <article class="card reject">
+          <h3>6102 Evening Sun Ct - Distressed/Wholesale Signal</h3>
+          <p class="why">Sold at $311,426 (about $87/sq ft), materially below neighborhood norms and unsuitable for retail ARV calibration.</p>
+        </article>
+
+        <article class="card reject">
+          <h3>6003 Grande Gables Dr - Too Small</h3>
+          <p class="why">At 2,947 sq ft, it falls below the minimum 3,077 sq ft threshold (subject minus 20%), so it cannot anchor this analysis.</p>
+        </article>
+
+        <article class="card reject">
+          <h3>6006 Sagamore Bay Ln - Utility Mismatch</h3>
+          <p class="why">Excluded as a baseline comp due to pool-related utility premium that does not match the subject's non-pool profile.</p>
+        </article>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/dir/7211+Savannah+Glen+Ln,+Richmond,+TX+77469/6003+Sagamore+Bay+Ln,+Richmond,+TX+77469/7114+N+Bridlewood+Ct,+Richmond,+TX+77469/5902+Evening+Sun+Ct,+Richmond,+TX+77469/6919+Rustling+Oaks+Dr,+Richmond,+TX+77469" target="_blank" rel="noopener noreferrer">Open Subject and Comps Map</a>
+        <p class="small-note">Google Maps route link includes subject plus all selected comparables.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

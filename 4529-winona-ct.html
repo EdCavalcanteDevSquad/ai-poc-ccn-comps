@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Underwriting Summary | 4529 Winona Ct</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #f3efe8;
+      --bg-2: #f6f8f8;
+      --ink: #1f2a2f;
+      --muted: #5a6770;
+      --card: #ffffff;
+      --line: #d8e0e3;
+      --primary: #0f5c5b;
+      --low: #82592d;
+      --mid: #1e6a5c;
+      --high: #224f82;
+      --reject: #b46f38;
+      --shadow: 0 10px 28px rgba(17, 38, 51, 0.1);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 5% 0%, #fff8ef 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, #e1efef 0%, transparent 40%),
+        linear-gradient(165deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1120px, 92vw);
+      margin: 0 auto;
+      padding: 28px 0 54px;
+    }
+
+    .topbar {
+      margin-bottom: 10px;
+    }
+
+    .home-link {
+      display: inline-block;
+      text-decoration: none;
+      color: #174446;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(155deg, rgba(15, 92, 91, 0.95), rgba(23, 41, 61, 0.92));
+      color: #f1f7f7;
+      border-radius: calc(var(--radius) + 4px);
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      right: -70px;
+      top: -75px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #bfe2e2;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.65rem);
+      line-height: 1.12;
+      max-width: 16ch;
+    }
+
+    .hero-sub {
+      margin: 12px 0 18px;
+      color: #d8e7e7;
+      max-width: 64ch;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .section-note {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 78ch;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tier {
+      border-radius: 14px;
+      border: 1px solid #e4ecee;
+      padding: 15px;
+      position: relative;
+      background: #fff;
+    }
+
+    .tier::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 4px;
+    }
+
+    .tier-low::before { background: var(--low); }
+    .tier-mid::before { background: var(--mid); }
+    .tier-high::before { background: var(--high); }
+
+    .tier-label {
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .tier-value {
+      margin: 8px 0 2px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .tier-target {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .tier p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #3f4c54;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+    }
+
+    .facts {
+      background: linear-gradient(160deg, #f7fbfb, #f4faf6);
+      border: 1px solid #e3ecee;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .facts h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .facts ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.9rem;
+      color: #415058;
+      line-height: 1.48;
+    }
+
+    .comps,
+    .rejects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid #e5ecee;
+      border-radius: 13px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 7px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 800;
+      border: 1px solid #cfe2ec;
+      background: #e6f1f8;
+      color: #284a58;
+    }
+
+    .meta,
+    .why {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #3f4c54;
+    }
+
+    .reject {
+      border-left: 4px solid var(--reject);
+      border-color: #ebdfd8;
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #f4ffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(8, 53, 55, 0.25);
+    }
+
+    .small-note {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #57646d;
+    }
+
+    @media (max-width: 940px) {
+      .matrix,
+      .grid,
+      .comps,
+      .rejects {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a class="home-link" href="index.html">&larr; Back to Home</a>
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">Comprehensive Underwriting Report</p>
+      <h1>4529 Winona Ct, Denver CO</h1>
+      <p class="hero-sub">Strict-guardrail ARV analysis focused on like-for-like vintage and footprint comps to avoid overvaluation drift.</p>
+      <div class="chip-row">
+        <span class="chip">934 sq ft GLA</span>
+        <span class="chip">2 Bed / 1 Bath</span>
+        <span class="chip">Built 1900</span>
+        <span class="chip">Lot: 4,690 sq ft</span>
+        <span class="chip">Detached Garage (240 sq ft)</span>
+        <span class="chip">Last sold: $710,000 (10/20/2023)</span>
+      </div>
+    </header>
+
+    <section class="section panel">
+      <h2 class="section-title">Tiered ARV Matrix</h2>
+      <p class="section-note">Comp set targeted to roughly 800-1,100 sq ft due to subject size and turn-of-the-century vintage profile.</p>
+      <div class="matrix">
+        <article class="tier tier-low">
+          <p class="tier-label">Low ARV</p>
+          <p class="tier-value">$521,172</p>
+          <p class="tier-target">Target: $558 / sq ft</p>
+          <p>Conservative floor for a livable but more basic finish profile in Berkeley, aligned to lower-band sales like Perry St.</p>
+        </article>
+
+        <article class="tier tier-mid">
+          <p class="tier-label">Mid ARV</p>
+          <p class="tier-value">$604,238</p>
+          <p class="tier-target">Target: $647 / sq ft</p>
+          <p>Expected market value for standard quality renovations; supported by same-street and close utility matches trading near this level.</p>
+        </article>
+
+        <article class="tier tier-high">
+          <p class="tier-label">High ARV</p>
+          <p class="tier-value">$662,866</p>
+          <p class="tier-target">Target: $709 / sq ft</p>
+          <p>Requires premium turnkey execution to capture top-end price-per-square-foot on a compact footprint.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section grid">
+      <div class="panel">
+        <h2 class="section-title">Selected Comparables (Included)</h2>
+        <p class="section-note">Comps follow strict GLA and age guardrails with a limited allowance for historical early-1900s builds.</p>
+        <div class="comps">
+          <article class="card">
+            <span class="label">Exact Size Match</span>
+            <h3>3842 Zenobia St</h3>
+            <p class="meta">Sold $665,000 on Jul 31, 2025 | $709.71/sq ft<br>937 sq ft | Built 1911 | 3 Bed / 1 Bath</p>
+            <p class="why">Near-identical footprint to subject, defining the upper pricing ceiling for sub-1,000 sq ft homes in this pocket.</p>
+          </article>
+
+          <article class="card">
+            <span class="label">Street-Level Comp</span>
+            <h3>3968 Winona Ct</h3>
+            <p class="meta">Sold $650,000 on Sep 4, 2025 | $647.41/sq ft<br>1,004 sq ft | Built 1914 | 2 Bed / 1 Bath</p>
+            <p class="why">Same street as subject and a strong anchor for the mid-tier expectation in this exact micro-location.</p>
+          </article>
+
+          <article class="card">
+            <span class="label">Utility Match</span>
+            <h3>4535 W 32nd Ave</h3>
+            <p class="meta">Sold $649,500 on May 29, 2025 | $646.91/sq ft<br>1,004 sq ft | Built 1908 | 2 Bed / 1 Bath</p>
+            <p class="why">Very close utility alignment with the same 2/1 format within target size and age profile.</p>
+          </article>
+
+          <article class="card">
+            <span class="label">Subdivision Floor</span>
+            <h3>4883 Perry St</h3>
+            <p class="meta">Sold $547,500 on Aug 19, 2025 | $558.10/sq ft<br>981 sq ft | Built 1908 | 2 Bed / 1 Bath</p>
+            <p class="why">Prevents overreach by confirming the downside band when condition and finish quality are less competitive.</p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2 class="section-title">Subject Property Overview</h2>
+        <div class="facts">
+          <h3>Core Property Facts</h3>
+          <ul>
+            <li>Address: 4529 Winona Ct, Denver, CO 80212</li>
+            <li>Subdivision: Berkeley</li>
+            <li>Year built: 1900</li>
+            <li>Gross living area: 934 sq ft</li>
+            <li>Lot size: 4,690 sq ft (0.107 acres)</li>
+            <li>2 Beds / 1 Full Bath</li>
+            <li>1-story brick construction, central gas heat, no pool</li>
+            <li>Detached garage: 240 sq ft</li>
+            <li>Condition: Good</li>
+          </ul>
+        </div>
+        <div class="facts" style="margin-top: 12px;">
+          <h3>Valuation Context</h3>
+          <ul>
+            <li>Prior sale was $710,000 in late 2023</li>
+            <li>Current high ARV is about $663,000</li>
+            <li>This can imply prior peak pricing or land-heavy value perception</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section panel">
+      <h2 class="section-title">Excluded Comparables (Underwriter Rejects)</h2>
+      <p class="section-note">Entries below were removed because they violate strict underwriting comparability guardrails.</p>
+
+      <div class="rejects">
+        <article class="card reject">
+          <h3>4566 Yates St - Extreme Outlier Pricing</h3>
+          <p class="why">Sold for $2,300,000 at $2,017/sq ft. Likely tear-down/custom-build or land anomaly; inclusion would dangerously inflate ARV.</p>
+        </article>
+
+        <article class="card reject">
+          <h3>4240 Harlan St - Boundary and Age Violations</h3>
+          <p class="why">Located in Wheat Ridge and built in 1950. Market boundary and vintage profile are not comparable to a Berkeley 1900 build.</p>
+        </article>
+
+        <article class="card reject">
+          <h3>2822 Yates St - Over-improvement Bias</h3>
+          <p class="why">Sold at $867,000 ($848/sq ft) with 2 baths. Subject has 1 full bath, so including this comp would over-credit utility and pricing.</p>
+        </article>
+
+        <article class="card reject">
+          <h3>4673 W 50th Pl - Too Large and Too New</h3>
+          <p class="why">2,973 sq ft and built in 2018, breaking both size and age guardrails against a 934 sq ft 1900-era home.</p>
+        </article>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/dir/39.778926,-105.047775/39.770213,-105.051753/39.762349,-105.045782/39.772369,-105.047116/39.785283,-105.039594/" target="_blank" rel="noopener noreferrer">View Subject and Comps on Google Maps</a>
+        <p class="small-note">Route includes subject plus all four included comparables.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
